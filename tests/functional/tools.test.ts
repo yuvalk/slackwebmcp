@@ -67,7 +67,7 @@ describe("MCP Tools (functional)", () => {
     const client = await connectClient(server);
 
     const result = await client.callTool({ name: "search_messages", arguments: { query: "hello", sort: "timestamp" } });
-    expect(callSpy).toHaveBeenCalledWith("search.modules.messages", { query: "hello", sort: "timestamp" });
+    expect(callSpy).toHaveBeenCalledWith("search.messages", { query: "hello", sort: "timestamp" });
     const content = result.content as Array<{ type: string; text: string }>;
     expect(content[0].type).toBe("text");
     const parsed = JSON.parse(content[0].text);
@@ -81,7 +81,7 @@ describe("MCP Tools (functional)", () => {
     const client = await connectClient(server);
 
     await client.callTool({ name: "search_channels", arguments: { query: "general" } });
-    expect(callSpy).toHaveBeenCalledWith("search.modules.channels", { query: "general" });
+    expect(callSpy).toHaveBeenCalledWith("search.all", { query: "general" });
   });
 
   it("search_users calls correct endpoint", async () => {
@@ -90,7 +90,7 @@ describe("MCP Tools (functional)", () => {
     const client = await connectClient(server);
 
     await client.callTool({ name: "search_users", arguments: { query: "john" } });
-    expect(callSpy).toHaveBeenCalledWith("search.modules.people", { query: "john" });
+    expect(callSpy).toHaveBeenCalledWith("users.search", { query: "john" });
   });
 
   it("send_message posts to channel", async () => {
