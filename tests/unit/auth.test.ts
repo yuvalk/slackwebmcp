@@ -47,7 +47,7 @@ describe("SlackAuth", () => {
     }));
 
     const auth = new SlackAuth("xoxd-test123", "myworkspace");
-    await expect(auth.getToken()).rejects.toThrow("Failed to load workspace page: 403");
+    await expect(auth.getToken()).rejects.toThrow("Could not extract xoxc token");
   });
 
   it("clearToken forces re-extraction on next getToken", async () => {
