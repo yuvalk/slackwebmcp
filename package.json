@@ -1,0 +1,29 @@
+{
+  "name": "slackwebmcp",
+  "version": "1.0.0",
+  "description": "Slack MCP server using web session cookies",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "slackwebmcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "slack",
+    "mcp",
+    "model-context-protocol"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.2",
+    "typescript": "^6.0.2"
+  }
+}
