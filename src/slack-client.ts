@@ -14,9 +14,17 @@ export class SlackClient {
   }
 
   async call(method: string, params: Record<string, string> = {}): Promise<SlackApiResponse> {
-    const token = await this.auth.getToken();
+    let token: string;
+    try {
+      token = await this.auth.getToken();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      throw new Error(`Auth failed before calling ${method}: ${msg}`);
+    }
+
     const workspace = this.auth.getWorkspace();
-    const url = `https://${workspace}.slack.com/api/${method}`;
+    const host = workspace.includes(".") ? workspace : `${workspace}.slack.com`;
+    const url = `https://${host}/api/${method}`;
 
     const form = new URLSearchParams();
     form.set("token", token);
@@ -24,14 +32,20 @@ export class SlackClient {
       form.set(key, value);
     }
 
-    const resp = await fetch(url, {
-      method: "POST",
-      headers: {
-        Cookie: `d=${this.auth.getCookie()}`,
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: form.toString(),
-    });
+    let resp: Response;
+    try {
+      resp = await fetch(url, {
+        method: "POST",
+        headers: {
+          Cookie: `d=${this.auth.getCookie()}`,
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: form.toString(),
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      throw new Error(`Slack API ${method} network error (${url}): ${msg}`);
+    }
 
     if (!resp.ok) {
       throw new Error(`Slack API ${method} HTTP error: ${resp.status}`);
